@@ -1,0 +1,9 @@
+{
+  "apiKey": "replace-with-your-deepseek-api-key",
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-v4-pro",
+  "thinking": {
+    "type": "enabled"
+  },
+  "reasoningEffort": "high"
+}

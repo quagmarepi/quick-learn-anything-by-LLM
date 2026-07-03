@@ -1,0 +1,9 @@
+{
+  "apiKey": "sk-12cc61d59e384362a52a468ccff97adf",
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-v4-pro",
+  "thinking": {
+    "type": "enabled"
+  },
+  "reasoningEffort": "high"
+}

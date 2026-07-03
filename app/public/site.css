@@ -1,0 +1,529 @@
+:root {
+  color-scheme: light;
+  --ink: #1f2933;
+  --muted: #6b7280;
+  --line: #d9dee7;
+  --paper: #ffffff;
+  --surface: #f5f7fa;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.shell {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.actions,
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 34px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.generation-panel {
+  padding: 18px 20px;
+}
+
+.config-panel {
+  padding: 18px 20px;
+}
+
+.course-plan-panel {
+  padding: 18px 20px;
+}
+
+.panel-head {
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.panel-head h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.status-pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.status-pill[data-state="running"] {
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.status-pill[data-state="done"] {
+  border-color: #99f6e4;
+  color: #0f766e;
+}
+
+.status-pill[data-state="failed"] {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.event-log {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: 360px;
+  overflow: auto;
+  padding: 12px;
+}
+
+.event {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.event:last-child {
+  border-bottom: 0;
+}
+
+.event strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.event p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.event details {
+  margin: 0;
+}
+
+.event summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.event pre {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font: 13px/1.55 Consolas, "Courier New", monospace;
+  margin: 8px 0 0;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.event-stream pre {
+  color: var(--ink);
+  max-height: 300px;
+}
+
+.course-plan {
+  display: grid;
+  gap: 0;
+}
+
+.plan-stage {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  position: relative;
+}
+
+.plan-stage:not(:last-child)::before {
+  background: var(--line);
+  bottom: -2px;
+  content: "";
+  left: 16px;
+  position: absolute;
+  top: 34px;
+  width: 2px;
+}
+
+.plan-marker {
+  align-items: center;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  color: var(--accent-dark);
+  display: flex;
+  font-weight: 800;
+  height: 34px;
+  justify-content: center;
+  position: relative;
+  width: 34px;
+  z-index: 1;
+}
+
+.plan-body {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  margin: 0 0 14px 12px;
+  padding: 0 0 14px;
+}
+
+.plan-stage-current .plan-body {
+  background: #f8fafc;
+  border-color: #bfdbfe;
+  padding: 12px;
+}
+
+.plan-stage-done .plan-marker {
+  background: #ecfdf5;
+  border-color: #99f6e4;
+  color: #0f766e;
+}
+
+.plan-stage-upcoming .plan-marker {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.plan-title-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.plan-title-row h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.plan-title-row span {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.stage-progress {
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.stage-progress span {
+  background: var(--accent);
+  display: block;
+  height: 100%;
+}
+
+.plan-next {
+  color: var(--accent-dark);
+  margin: 10px 0 0;
+}
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson-row:last-child {
+  border-bottom: 0;
+}
+
+.lesson-row h2 {
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.lesson-row p,
+.muted {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+a,
+button {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button.danger {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+button.danger:hover {
+  background: #991b1b;
+}
+
+button.subtle {
+  background: #fff;
+  color: #b91c1c;
+}
+
+button.subtle:hover {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+input,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+input {
+  min-height: 40px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.config-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(220px, 1.2fr) minmax(160px, 0.8fr) minmax(220px, 1fr);
+}
+
+.config-grid label {
+  margin-bottom: 0;
+}
+
+.config-grid span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.starter-panel {
+  padding: 18px 20px;
+}
+
+.starter-panel h2 {
+  margin-bottom: 6px;
+}
+
+.form-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.questionnaire {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+.questionnaire h3 {
+  margin: 0 0 6px;
+}
+
+.questionnaire-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.questionnaire-count {
+  background: #f1f5f9;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+.questionnaire-progress {
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 8px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.questionnaire-progress span {
+  background: var(--accent);
+  display: block;
+  height: 100%;
+  transition: width 160ms ease;
+  width: 0;
+}
+
+.question-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 16px 0;
+  padding: 18px;
+}
+
+.question-block[hidden] {
+  display: none;
+}
+
+.question-block legend {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 0 6px;
+}
+
+.question-block textarea {
+  margin-top: 12px;
+  min-height: 132px;
+  resize: vertical;
+}
+
+.question-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.question-options label {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.question-options label:hover {
+  background: #f8fafc;
+}
+
+.question-options label:has(input:checked) {
+  background: #eef6ff;
+  border-color: var(--accent);
+}
+
+.question-options input {
+  flex: 0 0 auto;
+  min-height: auto;
+  width: auto;
+}
+
+.questionnaire-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.questionnaire-actions [data-questionnaire-status] {
+  margin: 0;
+}
+
+a:hover,
+button:hover {
+  background: var(--accent-dark);
+}
+
+.error {
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .lesson-row,
+  .actions,
+  .panel-head,
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .questionnaire-head {
+    flex-direction: column;
+  }
+
+  .questionnaire-count {
+    align-self: flex-start;
+  }
+
+  .config-grid {
+    grid-template-columns: 1fr;
+  }
+}

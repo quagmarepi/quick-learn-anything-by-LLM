@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API 配置</title>
+  <link rel="stylesheet" href="/public/site.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local Learning</p>
+        <h1>API 配置</h1>
+      </div>
+      <div class="actions">
+        <a href="/learn">返回首页</a>
+      </div>
+    </header>
+
+    <section class="panel config-panel">
+      <div class="panel-head">
+        <div>
+          <h2>DeepSeek 配置</h2>
+          <p id="deepseek-config-summary" class="muted">正在读取配置...</p>
+        </div>
+      </div>
+      <div class="config-grid">
+        <label>
+          <span>API Key</span>
+          <input id="deepseek-api-key" type="password" autocomplete="off" placeholder="sk-...">
+        </label>
+        <label>
+          <span>模型</span>
+          <input id="deepseek-model" type="text" placeholder="deepseek-v4-pro">
+        </label>
+        <label>
+          <span>Base URL</span>
+          <input id="deepseek-base-url" type="url" placeholder="https://api.deepseek.com">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button id="save-deepseek-config" type="button">保存配置</button>
+        <p id="deepseek-config-status" class="muted" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/public/api-config.js"></script>
+</body>
+</html>

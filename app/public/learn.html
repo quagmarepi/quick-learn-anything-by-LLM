@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习课程</title>
+  <link rel="stylesheet" href="/public/site.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local Learning</p>
+        <h1>课程</h1>
+      </div>
+      <div class="actions">
+        <a href="/api-config">API 配置</a>
+        <button id="generate" type="button">继续生成下一课</button>
+        <button id="refresh" type="button">刷新</button>
+        <button id="clear-courses" class="danger" type="button">清空课程</button>
+        <button id="reset-project" class="danger subtle" type="button">重置项目</button>
+      </div>
+    </header>
+
+    <section id="starter-panel" class="panel starter-panel" hidden>
+      <h2>开始一个学习项目</h2>
+      <p class="muted">先写下你的核心学习目的，系统会展示一份定位问卷。提交问卷后，AI 会生成课程策略、课程框架和第一课。</p>
+      <label for="topic-input">核心学习目的</label>
+      <textarea id="topic-input" rows="4" placeholder="例如：我想理解全球宏观经济里的美元潮汐、加息降息、M1/M2 和股债关系，并能自己判断新闻里的分析有没有道理。"></textarea>
+      <div class="form-actions">
+        <button id="show-questionnaire" type="button">填写学习定位问卷</button>
+        <p id="topic-status" class="muted" aria-live="polite"></p>
+      </div>
+      <form id="questionnaire-form" class="questionnaire" hidden></form>
+    </section>
+
+    <section id="course-plan-panel" class="panel course-plan-panel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>课程框架</h2>
+          <p id="course-plan-goal" class="muted"></p>
+        </div>
+      </div>
+      <div id="course-plan" class="course-plan" aria-live="polite"></div>
+    </section>
+
+    <section class="panel generation-panel">
+      <div class="panel-head">
+        <div>
+          <h2>AI 生成过程</h2>
+          <p class="muted">本地 Node 后端会读取学习数据，并调用 DeepSeek API 生成课程策略、课程框架和下一课。</p>
+        </div>
+        <span id="job-status" class="status-pill">空闲</span>
+      </div>
+      <div id="event-log" class="event-log" aria-live="polite">
+        <p class="muted">提交问卷或点击“继续生成下一课”后，这里会显示读取上下文、AI 输入输出、课程框架更新、文件写入和完成状态。</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div id="lesson-list" class="lesson-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/public/learn.js"></script>
+</body>
+</html>
